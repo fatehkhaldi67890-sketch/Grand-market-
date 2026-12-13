@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-arabic: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+    --font-numeric: 'Space Grotesk', 'IBM Plex Sans Arabic', monospace;
+  }
+
+  html {
+    font-family: var(--font-arabic);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-image:
+      radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.14), transparent 38%),
+      radial-gradient(circle at 88% 8%, rgba(29, 99, 220, 0.10), transparent 42%);
+    background-attachment: fixed;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(circle at 14% 0%, rgba(56, 189, 248, 0.09), transparent 40%),
+      radial-gradient(circle at 86% 6%, rgba(29, 99, 220, 0.12), transparent 44%);
+  }
+}
+
+.font-num {
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid #DBEAFE;
+  box-shadow: 0 10px 30px -12px rgba(15, 37, 87, 0.08);
+}
+
+.dark .glass-card {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+}
+
+.glass-pill-nav {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(219, 234, 254, 0.95);
+  box-shadow: 0 14px 36px -8px rgba(15, 37, 87, 0.16);
+}
+
+.dark .glass-pill-nav {
+  background: rgba(12, 19, 34, 0.86);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.72);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Pulse Retail — البقالة الذكية",
+  "description": "Offline-first Retail OS Progressive Web App for smart groceries and multi-store retail operations.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
